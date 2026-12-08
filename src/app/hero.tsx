@@ -29,18 +29,31 @@ function Hero() {
             className="mb-4 lg:text-5xl !leading-tight text-3xl"
             placeholder={"undefined"}
           >
-            Hi,my name is Renier <br /> Welcome to my Portofolio!
+            Hi, I&apos;m Renier Trenuela <br /> Senior AI Solutions Architect
           </Typography>
           <Typography
             variant="lead"
             className="mb-4 !text-gray-500 md:pr-16 xl:pr-28"
             placeholder={"undefined"}
           >
-            With a passion for crafting seamless digital experiences, I leverage
-            the versatility and efficiency of Laravel to create dynamic web
-            applications that seamlessly integrate front-end and back-end
-            functionalities.
+            AI-native full-stack technical leader with 10+ years designing,
+            building, and scaling SaaS-grade applications for teams across
+            Australia, the US, and the Philippines — Laravel/PHP APIs, React and
+            Angular frontends, and PostgreSQL/MySQL data modelling, shipped
+            2–3× faster with disciplined AI-assisted development.
           </Typography>
+          <div className="mb-6 flex flex-wrap gap-3">
+            <a href="/Renier_Trenuela_CV.pdf" target="_blank" rel="noopener noreferrer">
+              <Button placeholder={"undefined"} color="gray" size="md">
+                Download CV
+              </Button>
+            </a>
+            <Link href="mailto:renier.trenuela@gmail.com">
+              <Button placeholder={"undefined"} variant="outlined" color="gray" size="md">
+                Hire Me
+              </Button>
+            </Link>
+          </div>
           <div className="flex">
             {SOCIALS.map((value, key) => (
               <Typography

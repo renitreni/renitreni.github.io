@@ -10,7 +10,7 @@ const TOOLS = [
   "vue",
   "js",
   "tailwind",
-  "bootstrap"
+  "database"
 ];
 
 export function DevTools() {

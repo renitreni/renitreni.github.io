@@ -11,9 +11,9 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Renier's Portfolio",
+  title: "Renier Trenuela — Senior AI Solutions Architect",
   description:
-    "With a passion for crafting seamless digital experiences, I leverage the versatility and efficiency of Laravel to create dynamic web applications that seamlessly integrate front-end and back-end functionalities.",
+    "Senior AI Solutions Architect and AI-native full-stack technical leader with 10+ years building SaaS-grade applications with Laravel, React, Angular, PostgreSQL, and AI-assisted development.",
 };
 
 export default function RootLayout({

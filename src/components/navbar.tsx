@@ -7,27 +7,28 @@ import {
   Typography,
 } from "@material-tailwind/react";
 import {
-  RectangleStackIcon,
-  UserCircleIcon,
-  CommandLineIcon,
   Squares2X2Icon,
+  DocumentTextIcon,
+  EnvelopeIcon,
   XMarkIcon,
   Bars3Icon,
 } from "@heroicons/react/24/solid";
 
 const NAV_MENU = [
   {
-    name: "Page",
-    icon: RectangleStackIcon,
+    name: "Projects",
+    icon: Squares2X2Icon,
+    href: "#projects",
   },
   {
-    name: "Account",
-    icon: UserCircleIcon,
+    name: "Resume",
+    icon: DocumentTextIcon,
+    href: "#resume",
   },
   {
-    name: "Docs",
-    icon: CommandLineIcon,
-    href: "https://www.material-tailwind.com/docs/react/installation",
+    name: "Contact",
+    icon: EnvelopeIcon,
+    href: "#contact",
   },
 ];
 
@@ -37,13 +38,14 @@ interface NavItemProps {
 }
 
 function NavItem({ children, href }: NavItemProps) {
+  const isExternal = href?.startsWith("http");
   return (
     <li>
       <Typography
         placeholder={"Renier's Portfolio"}
         as="a"
         href={href || "#"}
-        target={href ? "_blank" : "_self"}
+        target={isExternal ? "_blank" : "_self"}
         variant="paragraph"
         color="gray"
         className="flex items-center gap-2 font-medium text-gray-900"
@@ -82,12 +84,12 @@ export function Navbar() {
           {'Renier\'s Portfolio'}
         </Typography>
         <ul className="ml-10 hidden items-center gap-8 lg:flex">
-          {/* {NAV_MENU.map(({ name, icon: Icon, href }) => (
+          {NAV_MENU.map(({ name, icon: Icon, href }) => (
             <NavItem key={name} href={href}>
               <Icon className="h-5 w-5" />
               {name}
             </NavItem>
-          ))} */}
+          ))}
         </ul>
         <div className="hidden items-center gap-2 lg:flex">
         </div>
@@ -105,28 +107,25 @@ export function Navbar() {
           )}
         </IconButton>
       </div>
-      {/* <Collapse open={open}>
+      <Collapse open={open}>
         <div className="container mx-auto mt-3 border-t border-gray-200 px-2 pt-4">
           <ul className="flex flex-col gap-4">
-            {NAV_MENU.map(({ name, icon: Icon }) => (
-              <NavItem key={name}>
+            {NAV_MENU.map(({ name, icon: Icon, href }) => (
+              <NavItem key={name} href={href}>
                 <Icon className="h-5 w-5" />
                 {name}
               </NavItem>
             ))}
           </ul>
           <div className="mt-6 mb-4 flex items-center gap-2">
-            <Button placeholder={"Renier's Portfolio"} variant="text">
-              Sign In
-            </Button>
-            <a href="https://www.material-tailwind.com/blocks" target="_blank">
+            <a href="/Renier_Trenuela_CV.pdf" target="_blank" rel="noopener noreferrer">
               <Button placeholder={"Renier's Portfolio"} color="gray">
-                blocks
+                Download CV
               </Button>
             </a>
           </div>
         </div>
-      </Collapse> */}
+      </Collapse>
     </MTNavbar>
   );
 }

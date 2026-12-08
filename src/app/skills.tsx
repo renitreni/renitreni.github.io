@@ -3,29 +3,29 @@
 import { Typography } from "@material-tailwind/react";
 import {
   RectangleGroupIcon,
-  FingerPrintIcon,
-  DocumentTextIcon,
+  SparklesIcon,
+  CircleStackIcon,
 } from "@heroicons/react/24/solid";
 import { SkillCard } from "@/components";
 
 const SKILLS = [
   {
+    icon: SparklesIcon,
+    title: "AI-Native Engineering",
+    children:
+      "Daily practitioner of AI-assisted development with Claude Code, Cursor, and GitHub Copilot — defining reusable prompts, agent workflows, and human-in-the-loop review standards that ship production features 2–3× faster without sacrificing correctness or security.",
+  },
+  {
     icon: RectangleGroupIcon,
-    title: " Fullstack Web Development:",
+    title: "Full-Stack Web Development",
     children:
-      "Embark on a journey through my portfolio, where I showcase the prowess of Laravel in full-stack development. Explore the projects within and witness firsthand how Laravel enables me to bring ideas to life with elegance, scalability, and innovation.",
+      "Architect–builder hybrid across Laravel v4–v11, PHP 8, CodeIgniter, and Python on the backend, with React, Angular, Vue.js, and Next.js on the frontend — from solution design through production for SaaS and enterprise clients.",
   },
   {
-    icon: FingerPrintIcon,
-    title: " Mobile App Development",
+    icon: CircleStackIcon,
+    title: "Data Architecture & DevOps",
     children:
-      "I also showcase my proficiency in cross-platform mobile app development through Flutter and React Native. Leveraging these powerful frameworks, I've crafted intuitive and feature-rich mobile applications that deliver exceptional user experiences across both iOS and Android platforms.",
-  },
-  {
-    icon: DocumentTextIcon,
-    title: "Testing and Quality Assurance",
-    children:
-      "I rigorously test and debug applications to guarantee a bug-free and secure environment for users. Your peace of mind is as important to me as the functionality of your project.",
+      "Deep relational data modelling with PostgreSQL, MySQL, and Redis — indexing, query optimisation, and multi-tenant design — backed by Docker, CI/CD with GitHub Actions, AWS S3, and event-driven processing with queues and scheduled jobs.",
   },
 ];
 
@@ -53,9 +53,9 @@ export function Skills() {
           variant="lead"
           className="mx-auto w-full !text-gray-500 lg:w-10/12"
         >
-          I&apos;m not just a developer; I&apos;m a digital dreamweaver.
-          Crafting immersive online experiences is not just a job but my
-          calling. Discover below how I can help you.
+          Senior full-stack engineer and AI-native technical leader with 10+
+          years of experience designing, building, and scaling SaaS-grade
+          applications. Discover below how I can help you.
         </Typography>
       </div>
       <div className="container mx-auto grid grid-cols-1 gap-y-10 md:grid-cols-2 lg:grid-cols-3">

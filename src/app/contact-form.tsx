@@ -10,21 +10,21 @@ import {
   Button,
   IconButton,
 } from "@material-tailwind/react";
-import { EnvelopeIcon, PhoneIcon, TicketIcon } from "@heroicons/react/24/solid";
+import { EnvelopeIcon, PhoneIcon, MapPinIcon } from "@heroicons/react/24/solid";
 
 export function ContactForm() {
   return (
-    <section className="px-8 py-16">
+    <section id="contact" className="px-8 py-16">
       <div className="container mx-auto mb-20 text-center">
         <Typography placeholder={''} variant="h1" color="blue-gray" className="mb-4">
-          Contact Us
+          Get in Touch
         </Typography>
         <Typography placeholder={''}
           variant="lead"
           className="mx-auto w-full lg:w-5/12 !text-gray-500"
         >
-          Ready to get started? Feel free to reach out through the contact form,
-          and let&apos;s embark on a journey of innovation and success.
+          Open to full-time remote engagements and consulting. Feel free to
+          reach out — I usually reply within 24 hours.
         </Typography>
       </div>
       <div>
@@ -38,13 +38,13 @@ export function ContactForm() {
                 variant="lead"
                 className="mx-auto mb-8 text-base !text-gray-500"
               >
-                Fill up the form and our Team will get back to you within 24
-                hours.
+                Based in Cavite, Philippines — remote-ready on Australia/NZ
+                hours with an async-first workflow.
               </Typography>
               <div className="flex gap-5">
                 <PhoneIcon className="h-6 w-6 text-white" />
                 <Typography placeholder={''} variant="h6" color="white" className="mb-2">
-                  +639918203824
+                  +63 906 424 3594
                 </Typography>
               </div>
               <div className="flex my-2 gap-5">
@@ -54,25 +54,27 @@ export function ContactForm() {
                 </Typography>
               </div>
               <div className="flex mb-10 gap-5">
-                <TicketIcon className="h-6 w-6 text-white" />
+                <MapPinIcon className="h-6 w-6 text-white" />
                 <Typography placeholder={''} variant="h6" color="white" className="mb-2">
-                  Open Support Ticket
+                  Dasmariñas City, Cavite, Philippines
                 </Typography>
               </div>
               <div className="flex items-center gap-5">
-                <IconButton placeholder={''} variant="text" color="white">
-                  <i className="fa-brands fa-facebook text-lg" />
-                </IconButton>
-                <IconButton placeholder={''} variant="text" color="white">
-                  <i className="fa-brands fa-instagram text-lg" />
-                </IconButton>
-                <IconButton  placeholder={''} variant="text" color="white">
-                  <i className="fa-brands fa-github text-lg" />
-                </IconButton>
+                <a href="https://github.com/renitreni" target="_blank" rel="noopener noreferrer">
+                  <IconButton placeholder={''} variant="text" color="white">
+                    <i className="fa-brands fa-github text-lg" />
+                  </IconButton>
+                </a>
+                <a href="https://www.linkedin.com/in/renier-trenuela-ii-33b4b9123/" target="_blank" rel="noopener noreferrer">
+                  <IconButton placeholder={''} variant="text" color="white">
+                    <i className="fa-brands fa-linkedin text-lg" />
+                  </IconButton>
+                </a>
               </div>
             </div>
             <div className="w-full mt-8 md:mt-0 md:px-10 col-span-4 h-full p-5">
-              <form action="#">
+              {/* Static site: mailto hands the composed message to the visitor's mail client */}
+              <form action="mailto:renier.trenuela@gmail.com" method="post" encType="text/plain">
                 <div className="mb-8 grid gap-4 lg:grid-cols-2">
                   {/* @ts-ignore */}
                   <Input
@@ -122,13 +124,13 @@ export function ContactForm() {
                   <Radio
                     color="gray"
                     name="type"
-                    label="Design"
+                    label="Full-time role"
                     defaultChecked
                   />
                   {/* @ts-ignore */}
-                  <Radio color="gray" name="type" label="Development" />
+                  <Radio color="gray" name="type" label="Contract / Consulting" />
                   {/* @ts-ignore */}
-                  <Radio color="gray" name="type" label="Support" />
+                  <Radio color="gray" name="type" label="Project build" />
                   {/* @ts-ignore */}
                   <Radio color="gray" name="type" label="Other" />
                 </div>
