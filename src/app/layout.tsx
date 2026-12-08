@@ -1,12 +1,18 @@
 /* eslint-disable @next/next/next-script-for-ga */
 import "./globals.css";
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
-import { Layout, FixedPlugin } from "@/components";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Layout } from "@/components";
 
-const roboto = Roboto({
+const grotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -31,11 +37,10 @@ export default function RootLayout({
         ></script>
         <link rel="shortcut icon" href="/favicon.png" type="image/png" />
       </head>
-      <body className={roboto.className}>
-        <Layout>
-          {children}
-          {/* <FixedPlugin /> */}
-        </Layout>
+      <body
+        className={`${grotesk.variable} ${jetbrainsMono.variable} font-sans bg-gh-bg text-gh-text antialiased`}
+      >
+        <Layout>{children}</Layout>
       </body>
     </html>
   );

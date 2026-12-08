@@ -1,7 +1,7 @@
 "use client";
 
-import { ProjectCard } from "@/components";
-import { Typography } from "@material-tailwind/react";
+import Image from "next/image";
+import { Reveal } from "@/components";
 
 type ProjectEntry = {
   img: string;
@@ -59,32 +59,65 @@ const PROJECTS: ProjectEntry[] = [
   },
 ];
 
+function ProjectCard({ img, title, desc, href }: ProjectEntry) {
+  const Title = (
+    <h3 className="mb-2 text-lg font-bold text-gh-text transition-colors group-hover:text-gh-blue">
+      {title}
+    </h3>
+  );
+  return (
+    <div className="group rounded-lg border border-gh-border bg-gh-surface transition-colors hover:border-gh-muted">
+      <div className="h-44 overflow-hidden rounded-t-lg">
+        <Image
+          src={img}
+          alt={title}
+          width={768}
+          height={768}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      </div>
+      <div className="p-4">
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group"
+          >
+            {Title}
+          </a>
+        ) : (
+          Title
+        )}
+        <p className="text-sm leading-relaxed text-gh-muted">
+          {desc.substring(0, 120)}...
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function Projects() {
   return (
-    <section id="projects" className="py-28 px-8">
-      <div className="container mx-auto mb-20 text-center">
-        <Typography placeholder={''} variant="h2" color="blue-gray" className="mb-4">
-          My Projects
-        </Typography>
-        <Typography placeholder={''}
-          variant="lead"
-          className="mx-auto w-full px-4 font-normal !text-gray-500 lg:w-6/12"
-        >
-          A selection of production systems I&apos;ve designed and built —
-          from logistics and health insurance platforms to government portals
-          and SaaS products.
-        </Typography>
-      </div>
-      <div className="container mx-auto grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2 xl:grid-cols-4">
-        {PROJECTS.map((project, idx) => (
-          <ProjectCard
-            key={idx}
-            img={project.img}
-            title={project.title}
-            desc={project.desc}
-            href={project.href}
-          />
-        ))}
+    <section id="projects" className="border-t border-gh-border px-8 py-20">
+      <div className="container mx-auto">
+        <Reveal>
+          <div className="text-center">
+            <h2 className="text-3xl font-bold">Featured Work</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-gh-muted">
+              A selection of production systems I&apos;ve designed and built —
+              from logistics and health insurance platforms to government
+              portals and SaaS products.
+            </p>
+          </div>
+        </Reveal>
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {PROJECTS.map((p, i) => (
+            <Reveal key={p.title} delay={i * 60}>
+              <ProjectCard {...p} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

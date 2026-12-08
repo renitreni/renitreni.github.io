@@ -1,67 +1,93 @@
 "use client";
 
-import { Typography } from "@material-tailwind/react";
-import {
-  RectangleGroupIcon,
-  SparklesIcon,
-  CircleStackIcon,
-} from "@heroicons/react/24/solid";
-import { SkillCard } from "@/components";
+import { Reveal } from "@/components";
+import { LANGUAGES, PROFICIENCY, TOOLBOX } from "@/data/github";
 
-const SKILLS = [
-  {
-    icon: SparklesIcon,
-    title: "AI-Native Engineering",
-    children:
-      "Daily practitioner of AI-assisted development with Claude Code, Cursor, and GitHub Copilot — defining reusable prompts, agent workflows, and human-in-the-loop review standards that ship production features 2–3× faster without sacrificing correctness or security.",
-  },
-  {
-    icon: RectangleGroupIcon,
-    title: "Full-Stack Web Development",
-    children:
-      "Architect–builder hybrid across Laravel v4–v11, PHP 8, CodeIgniter, and Python on the backend, with React, Angular, Vue.js, and Next.js on the frontend — from solution design through production for SaaS and enterprise clients.",
-  },
-  {
-    icon: CircleStackIcon,
-    title: "Data Architecture & DevOps",
-    children:
-      "Deep relational data modelling with PostgreSQL, MySQL, and Redis — indexing, query optimisation, and multi-tenant design — backed by Docker, CI/CD with GitHub Actions, AWS S3, and event-driven processing with queues and scheduled jobs.",
-  },
-];
-
-export function Skills() {
+function Skills() {
   return (
-    <section className="px-8">
-      <div className="container mx-auto mb-20 text-center">
-        <Typography
-          placeholder={""}
-          color="blue-gray"
-          className="mb-2 font-bold uppercase"
-        >
-          my skills
-        </Typography>
-        <Typography
-          placeholder={""}
-          variant="h1"
-          color="blue-gray"
-          className="mb-4"
-        >
-          What I do
-        </Typography>
-        <Typography
-          placeholder={""}
-          variant="lead"
-          className="mx-auto w-full !text-gray-500 lg:w-10/12"
-        >
-          Senior full-stack engineer and AI-native technical leader with 10+
-          years of experience designing, building, and scaling SaaS-grade
-          applications. Discover below how I can help you.
-        </Typography>
-      </div>
-      <div className="container mx-auto grid grid-cols-1 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-        {SKILLS.map((props, idx) => (
-          <SkillCard key={idx} {...props} />
-        ))}
+    <section id="skills" className="border-t border-gh-border px-8 py-20">
+      <div className="container mx-auto">
+        <Reveal>
+          <p className="font-mono text-xs tracking-wider text-gh-muted">
+            Repositories / <span className="text-gh-green">skills.md</span>
+          </p>
+          <h2 className="mt-2 text-3xl font-bold">Tech Radar</h2>
+          <p className="mt-2 font-mono text-sm text-gh-muted">
+            {"// languages & tools I reach for daily"}
+          </p>
+        </Reveal>
+
+        {/* language breakdown bar */}
+        <Reveal delay={100}>
+          <div className="mt-8 flex h-2 w-full overflow-hidden rounded-full">
+            {LANGUAGES.map((l) => (
+              <div
+                key={l.name}
+                style={{ width: `${l.pct}%`, backgroundColor: l.color }}
+                title={`${l.name} ${l.pct}%`}
+              />
+            ))}
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+            {LANGUAGES.map((l) => (
+              <span key={l.name} className="flex items-center gap-2 text-sm">
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: l.color }}
+                />
+                <span className="text-gh-text">{l.name}</span>
+                <span className="text-xs text-gh-muted">{l.pct}%</span>
+              </span>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-2">
+          {/* proficiency bars */}
+          <div>
+            <Reveal>
+              <p className="font-mono text-xs tracking-[0.2em] text-gh-blue">
+                CORE PROFICIENCY
+              </p>
+            </Reveal>
+            <div className="mt-6 space-y-6">
+              {PROFICIENCY.map((p, i) => (
+                <Reveal key={p.name} delay={i * 60}>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gh-text">{p.name}</span>
+                    <span className="font-mono text-xs text-gh-muted">
+                      {p.pct}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gh-surface2">
+                    <div
+                      className="h-full rounded-full transition-all duration-700 ease-out"
+                      style={{ width: `${p.pct}%`, backgroundColor: p.color }}
+                    />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          {/* toolbox */}
+          <div>
+            <Reveal>
+              <p className="font-mono text-xs tracking-[0.2em] text-gh-purple">
+                TOOLBOX
+              </p>
+            </Reveal>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {TOOLBOX.map((t, i) => (
+                <Reveal key={t} delay={i * 40}>
+                  <span className="rounded-md border border-gh-border bg-gh-surface px-3.5 py-2 text-sm text-gh-text transition-colors hover:border-gh-muted hover:bg-gh-surface2">
+                    {t}
+                  </span>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -3,13 +3,12 @@ import { Navbar, Footer } from "@/components";
 
 // sections
 import Hero from "./hero";
-import DevTools from "./dev-tools";
-import Clients from "./clients";
+import About from "./about";
 import Skills from "./skills";
+import Repos from "./repos";
+import Activity from "./activity";
 import Projects from "./projects";
 import Resume from "./resume";
-import Testimonial from "./testimonial";
-import PopularClients from "./popular-clients";
 import ContactForm from "./contact-form";
 
 export default function Portfolio() {
@@ -17,13 +16,12 @@ export default function Portfolio() {
     <>
       <Navbar />
       <Hero />
-      {/* <Clients /> */}
-      <DevTools />
+      <About />
       <Skills />
+      <Repos />
+      <Activity />
       <Projects />
       <Resume />
-      {/* <Testimonial /> */}
-      {/* <PopularClients /> */}
       <ContactForm />
       <Footer />
     </>
