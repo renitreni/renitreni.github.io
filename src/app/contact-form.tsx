@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from "@heroicons/react/24/solid";
 import { Reveal } from "@/components";
 import { PROFILE, GITHUB_URL } from "@/data/github";
@@ -15,6 +16,55 @@ const inputClass =
   "w-full rounded-md border border-gh-border bg-gh-bg px-3.5 py-2.5 text-sm text-gh-text placeholder-gh-muted transition-colors focus:border-gh-green focus:outline-none";
 
 export function ContactForm() {
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    // Honeypot: bots fill this hidden field; silently drop those submissions
+    if (data.get("_honey")) return;
+
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: `${data.get("first-name")} ${data.get("last-name")}`.trim(),
+          email: data.get("email"),
+          interest: data.get("type"),
+          message: data.get("message"),
+          _subject: `Portfolio contact: ${data.get("type")}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json && String(json.success) === "true") {
+        setStatus("sent");
+        form.reset();
+      } else {
+        setStatus("error");
+        setErrorMsg(
+          json?.message || "Unexpected response from the mail service."
+        );
+      }
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network error — please try again or email me directly.");
+    }
+  }
+
   return (
     <section id="contact" className="border-t border-gh-border px-8 py-20">
       <div className="container mx-auto">
@@ -96,12 +146,22 @@ export function ContactForm() {
 
             {/* form */}
             <div className="p-8 lg:col-span-4">
-              {/* Static site: mailto hands the composed message to the visitor's mail client */}
+              {/* Static site: posts to FormSubmit, which forwards each message to PROFILE.email.
+                  The mailto action below is only a no-JS fallback; JS prevents default. */}
               <form
                 action={`mailto:${PROFILE.email}`}
                 method="post"
                 encType="text/plain"
+                onSubmit={handleSubmit}
               >
+                {/* honeypot — hidden from humans, bots fill it */}
+                <input
+                  type="text"
+                  name="_honey"
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
                 <div className="grid gap-4 md:grid-cols-2">
                   <div>
                     <label
@@ -187,12 +247,29 @@ export function ContactForm() {
                     className={inputClass}
                   />
                 </div>
-                <div className="mt-6 flex justify-end">
+                <div className="mt-6 flex items-center justify-end gap-4">
+                  {status === "sent" && (
+                    <p role="status" className="text-sm text-gh-green">
+                      Message sent — thanks! I&apos;ll reply within 24 hours.
+                    </p>
+                  )}
+                  {status === "error" && (
+                    <p role="alert" className="text-sm text-red-400">
+                      {errorMsg}{" "}
+                      <a
+                        href={`mailto:${PROFILE.email}`}
+                        className="text-gh-blue hover:underline"
+                      >
+                        Email me directly
+                      </a>
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="rounded-md border border-gh-green/60 bg-gh-greendim px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gh-green"
+                    disabled={status === "sending"}
+                    className="rounded-md border border-gh-green/60 bg-gh-greendim px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gh-green disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Send message
+                    {status === "sending" ? "Sending…" : "Send message"}
                   </button>
                 </div>
               </form>

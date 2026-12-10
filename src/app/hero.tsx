@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Reveal } from "@/components";
+import { Reveal, ParallaxScene } from "@/components";
 import { PROFILE, STATS, GITHUB_URL } from "@/data/github";
 
 function Hero() {
@@ -12,7 +12,9 @@ function Hero() {
         aria-hidden
         className="pointer-events-none absolute -top-40 right-[-10%] h-[420px] w-[560px] rounded-full bg-gh-green/10 blur-3xl"
       />
-      <div className="container mx-auto grid min-h-[85vh] grid-cols-1 items-center gap-12 py-20 lg:grid-cols-2">
+      {/* layered scroll + pointer parallax backdrop */}
+      <ParallaxScene />
+      <div className="container relative mx-auto grid min-h-[85vh] grid-cols-1 items-center gap-12 py-20 lg:grid-cols-2">
         {/* left: intro */}
         <div>
           <Reveal>
@@ -125,7 +127,7 @@ function Hero() {
       </div>
 
       {/* commit strip */}
-      <div className="container mx-auto pb-8">
+      <div className="container relative mx-auto pb-8">
         <p className="font-mono text-xs text-gh-muted">
           <span className="text-gh-green">main</span> · a1b2c3d · Last commit
           Dec 2026 · MIT License ·{" "}
